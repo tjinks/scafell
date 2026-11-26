@@ -29,6 +29,8 @@ typedef struct {
     unsigned char bytes[4];
 } scf_char;
 
+#define SCF_ASCII(varname, ascii) scf_char varname = {SCF_UTF8, 1, {(unsigned char)ascii}}
+
 extern const scf_char SCF_ASCII_NULL;
 
 typedef struct {
@@ -84,7 +86,7 @@ inline bool scf_is_null(scf_char ch) {
 
 inline scf_char scf_ascii(char c) {
     if ((c & 0x80) != 0) scf_raise_fatal_error(SCF_INVALID_STRING_OPERATION, "Non-ASCII character passed to scf_ascii() function");
-    scf_char result = {SCF_UTF8, 1, (unsigned char)c};
+    SCF_ASCII(result, c);
     return result;
 }
 
@@ -112,9 +114,9 @@ char *scf_string_to_cstr(scf_operation *op, const scf_string *s);
 
 scf_string *scf_substring(scf_string_iterator start, int char_count);
 
-bool scf_string_next(scf_string_iterator *iter, scf_char *c);
-
 bool scf_string_prev(scf_string_iterator *iter, scf_char *c);
+
+bool scf_string_next(scf_string_iterator *iter, scf_char *c);
 
 scf_string_iterator scf_string_iterator_at(const scf_string *s, int index);
 

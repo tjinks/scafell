@@ -17,7 +17,7 @@
 static const int INITIAL_STRING_SIZE = 16;
 static const int INITIAL_STRINGLIST_SIZE = 16;
 
-const scf_char SCF_ASCII_NULL = {SCF_UTF8, 1, {0}};
+const SCF_ASCII(SCF_ASCII_NULL, 0);
 
 static noreturn void unsupported_encoding(scf_err_context *ec) {
     scf_raise_error(scf_err_info_create(SCF_INVALID_STRING_OPERATION, "Unsupported character encoding"), ec);
