@@ -70,7 +70,7 @@ inline void scf_buffer_free(scf_buffer *buf) {
 }
 
 #define SCF_DEREF(type, ptr) (*((type *)(ptr)))
-#define SCF_ALLOC(operation, type) (scf_alloc((op), sizeof(type)))
+#define SCF_ALLOC(operation, type) (scf_alloc((operation), sizeof(type)))
 
 
 typedef int (*scf_comparison_func)(const void *, const void *);
