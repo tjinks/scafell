@@ -646,7 +646,9 @@ extern size_t scf_stringlist_size(const scf_stringlist *list);
 extern scf_char scf_convert_char(scf_char ch, scf_encoding target_encoding);
 extern bool scf_char_equals(scf_char ch1, scf_char ch2);
 extern void scf_string_clear(scf_string *s);
-inline bool scf_is_null(scf_char ch);
+extern bool scf_is_null(scf_char ch);
+extern bool scf_string_eq(const scf_string *s1, const scf_string *s2);
+
 
 
 

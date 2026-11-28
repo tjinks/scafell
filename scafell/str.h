@@ -100,6 +100,10 @@ inline scf_string *scf_string_from_cstr(scf_operation *op, const char *cstr) {
 
 int scf_string_cmp(const scf_string *s1, const scf_string *s2);
 
+inline bool scf_string_eq(const scf_string *s1, const scf_string *s2) {
+    return scf_string_cmp(s1, s2) == 0;
+}
+
 scf_buffer scf_string_to_bytes(const scf_string *s, scf_encoding target_encoding);
 
 void scf_string_append(scf_string *s1, const scf_string *s2);
