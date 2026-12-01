@@ -49,6 +49,10 @@ typedef struct {
 
 scf_char scf_char_from_codepoint(scf_codepoint cp, scf_encoding enc, scf_err_context *);
 
+inline bool scf_char_is_valid(scf_char ch) {
+    return ch.byte_count > 0;
+}
+
 int scf_char_cmp(scf_char ch1, scf_char ch2);
 
 inline bool scf_char_equals(scf_char ch1, scf_char ch2) {

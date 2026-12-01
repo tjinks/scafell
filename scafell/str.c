@@ -648,6 +648,8 @@ extern bool scf_char_equals(scf_char ch1, scf_char ch2);
 extern void scf_string_clear(scf_string *s);
 extern bool scf_is_null(scf_char ch);
 extern bool scf_string_eq(const scf_string *s1, const scf_string *s2);
+extern bool scf_char_is_valid(scf_char ch);
+
 
 
 
